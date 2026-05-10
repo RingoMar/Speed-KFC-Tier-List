@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <title>SPEED KFC TIER LIST</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+  </head>
+
+  <body class="h-[100dvh] overflow-hidden bg-zinc-950 text-zinc-100 select-none">
+    <main class="flex h-full min-h-0 flex-col">
+      <header class="flex h-14 shrink-0 items-center justify-between border-b border-zinc-800 bg-zinc-900 px-4">
+        <h1 class="text-lg font-black uppercase leading-none sm:text-2xl">Speed KFC Tier List</h1>
+        <p class="hidden text-sm font-semibold text-zinc-400 sm:block">Click a country for the clip. Drag flags into tiers.</p>
+      </header>
+
+      <section class="grid min-h-0 flex-1 grid-cols-[minmax(170px,26vw)_minmax(0,1fr)] gap-3 p-3 max-[760px]:gap-2 max-[760px]:p-2">
+        <aside class="flex min-h-0 flex-col border border-zinc-800 bg-zinc-900">
+          <div class="shrink-0 border-b border-zinc-800 px-3 py-2">
+            <h2 class="text-md font-black uppercase text-zinc-300">Countries</h2>
+            <h2 class="text-xs uppercase text-gray-400">Click to view clip</h2>
+          </div>
+          <div id="country-list" class="grid min-h-0 flex-1 content-start gap-2 overflow-y-auto p-2"></div>
+        </aside>
+
+        <section class="flex min-h-0 flex-col border border-zinc-800 bg-black">
+          <div id="tier-rows" class="flex min-h-0 flex-1 flex-col">
+            <div class="flex min-h-0 flex-1 border-b-2 border-black last:border-b-0">
+              <div class="grid w-14 shrink-0 place-items-center border-r-2 border-black bg-[#ff7f7f] text-3xl font-black text-black max-[760px]:w-11 max-[760px]:text-2xl">S</div>
+              <div class="tier-dropzone flex min-w-0 flex-1 flex-wrap content-start items-start gap-2 overflow-hidden bg-zinc-950 p-2" data-zone="S" aria-label="S tier"></div>
+            </div>
+            <div class="flex min-h-0 flex-1 border-b-2 border-black last:border-b-0">
+              <div class="grid w-14 shrink-0 place-items-center border-r-2 border-black bg-[#ffbf7f] text-3xl font-black text-black max-[760px]:w-11 max-[760px]:text-2xl">A</div>
+              <div class="tier-dropzone flex min-w-0 flex-1 flex-wrap content-start items-start gap-2 overflow-hidden bg-zinc-950 p-2" data-zone="A" aria-label="A tier"></div>
+            </div>
+            <div class="flex min-h-0 flex-1 border-b-2 border-black last:border-b-0">
+              <div class="grid w-14 shrink-0 place-items-center border-r-2 border-black bg-[#ffdf7f] text-3xl font-black text-black max-[760px]:w-11 max-[760px]:text-2xl">B</div>
+              <div class="tier-dropzone flex min-w-0 flex-1 flex-wrap content-start items-start gap-2 overflow-hidden bg-zinc-950 p-2" data-zone="B" aria-label="B tier"></div>
+            </div>
+            <div class="flex min-h-0 flex-1 border-b-2 border-black last:border-b-0">
+              <div class="grid w-14 shrink-0 place-items-center border-r-2 border-black bg-[#ffff7f] text-3xl font-black text-black max-[760px]:w-11 max-[760px]:text-2xl">C</div>
+              <div class="tier-dropzone flex min-w-0 flex-1 flex-wrap content-start items-start gap-2 overflow-hidden bg-zinc-950 p-2" data-zone="C" aria-label="C tier"></div>
+            </div>
+            <div class="flex min-h-0 flex-1 border-b-2 border-black last:border-b-0">
+              <div class="grid w-14 shrink-0 place-items-center border-r-2 border-black bg-[#bfff7f] text-3xl font-black text-black max-[760px]:w-11 max-[760px]:text-2xl">D</div>
+              <div class="tier-dropzone flex min-w-0 flex-1 flex-wrap content-start items-start gap-2 overflow-hidden bg-zinc-950 p-2" data-zone="D" aria-label="D tier"></div>
+            </div>
+            <div class="flex min-h-0 flex-1 border-b-2 border-black last:border-b-0">
+              <div class="grid w-14 shrink-0 place-items-center border-r-2 border-black bg-[#7fffff] text-3xl font-black text-black max-[760px]:w-11 max-[760px]:text-2xl">F</div>
+              <div class="tier-dropzone flex min-w-0 flex-1 flex-wrap content-start items-start gap-2 overflow-hidden bg-zinc-950 p-2" data-zone="F" aria-label="F tier"></div>
+            </div>
+          </div>
+
+          <div class="shrink-0 border-t-2 border-black bg-zinc-900">
+            <div id="flag-pool" class="tier-dropzone flex h-24 items-center gap-2 overflow-x-auto overflow-y-hidden p-2 max-[760px]:h-20" data-zone="pool" aria-label="Unranked countries"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="clip-modal" class="fixed inset-0 z-50 hidden bg-black/95" role="dialog" aria-modal="true" aria-labelledby="clip-title">
+      <button
+        id="close-modal"
+        class="group absolute right-4 top-4 z-10 grid h-12 w-12 place-items-center rounded-sm border border-white/25 bg-zinc-950/80 text-white shadow-lg shadow-black/40 backdrop-blur transition hover:border-white/60 hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white"
+        type="button"
+        aria-label="Close clip"
+      >
+        <span class="relative h-5 w-5" aria-hidden="true">
+          <span class="absolute left-1/2 top-1/2 h-0.5 w-6 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-current"></span>
+          <span class="absolute left-1/2 top-1/2 h-0.5 w-6 -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-current"></span>
+        </span>
+      </button>
+
+      <div class="flex h-full min-h-0 flex-col p-4 pt-16">
+        <div class="mb-3 shrink-0 text-center">
+          <h2 id="clip-title" class="text-xl font-black sm:text-3xl"></h2>
+        </div>
+
+        <div class="flex min-h-0 flex-1 items-center justify-center">
+          <video id="clip-video" class="hidden max-h-full max-w-full bg-black" controls playsinline></video>
+          <div id="clip-message" class="hidden max-w-md text-center text-lg font-bold text-zinc-300"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

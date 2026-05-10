@@ -1,0 +1,43 @@
+img {
+  user-drag: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.country-flag {
+  width: clamp(2.25rem, 5vw, 3.75rem);
+  height: clamp(1.55rem, 3.4vw, 2.5rem);
+}
+
+.tier-token {
+  width: clamp(3.2rem, 7vw, 5rem);
+  height: clamp(2.25rem, 4.8vw, 3.4rem);
+}
+
+.tier-token .country-flag {
+  width: 100%;
+  height: 100%;
+}
+
+.tier-token.is-dragging {
+  opacity: 0.45;
+}
+
+.tier-dropzone.is-over {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+@media (max-width: 760px) {
+  .country-name {
+    font-size: 0.74rem;
+    line-height: 1rem;
+  }
+}
